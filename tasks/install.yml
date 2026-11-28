@@ -139,6 +139,9 @@
     mode: "0644"
   register: grafana_systemd_service_result
 
+- name: Determine whether Grafana container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Grafana needs a restart
   ansible.builtin.set_fact:
     grafana_restart_necessary: >-
@@ -149,4 +152,5 @@
         or grafana_systemd_service_result.changed | default(false)
         or grafana_container_image_pull_result_ansible_module.changed | default(false)
         or grafana_container_image_pull_result_command.changed | default(false)
+        or grafana_container_stale | bool
       }}
