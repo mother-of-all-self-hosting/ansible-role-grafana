@@ -17,7 +17,7 @@ grafana_base_path: "/{{ grafana_identifier }}"
 grafana_config_path: "{{ grafana_base_path }}/config"
 grafana_data_path: "{{ grafana_base_path }}/data"
 
-# renovate: datasource=docker depName=grafana/grafana-oss versioning=semver
+# renovate: datasource=docker depName=grafana/grafana versioning=semver
 grafana_version: 13.0.2
 
 grafana_uid: ""
@@ -33,7 +33,7 @@ grafana_hostname: ""
 # This value must either be `/` or not end with a slash (e.g. `/grafana`).
 grafana_path_prefix: /
 
-grafana_container_image: "{{ grafana_container_image_registry_prefix }}grafana/grafana-oss:{{ grafana_container_image_tag }}"
+grafana_container_image: "{{ grafana_container_image_registry_prefix }}grafana/grafana:{{ grafana_container_image_tag }}"
 grafana_container_image_tag: "{{ grafana_version }}"
 grafana_container_image_registry_prefix: "{{ grafana_container_image_registry_prefix_upstream }}"
 grafana_container_image_registry_prefix_upstream: "{{ grafana_container_image_registry_prefix_upstream_default }}"
